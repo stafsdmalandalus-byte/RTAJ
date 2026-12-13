@@ -1,0 +1,209 @@
+ID_Santri,Nama_Santri,Password,No_WA,Nama_Halaqoh,Kelas,Nominal_Infaq,Status_Aktif
+SNT-001,Ahmad Fauzan,santri123,6281234567801,Halaqoh Al-Fatih,TAHFIZH PAGI,"150,000",AKTIF
+SNT-002,Aisyah Humaira,santri123,6281234567802,Halaqoh An-Nur,TAHFIZH MALAM,"150,000",AKTIF
+SNT-003,Muhammad Rizky,santri123,6281234567803,Halaqoh Al-Fatih,TAHFIZH REGULER,"100,000",AKTIF
+SNT-004,Abdurrahman Fadhlullah,12345678,6281234567803,Ustadz Muhammad Asshighaf,Idad Tahfizh,"150,000",AKTIF
+SNT-005,Abyan kamil alfaizi,12345679,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"100,000",AKTIF
+SNT-006,Ahmad Fadhlan Hakim,12345680,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"150,000",AKTIF
+SNT-007,Cosa Nostra Javiers,12345681,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"100,000",AKTIF
+SNT-008,Ibrohim Tsabit Alfatih,12345682,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"150,000",AKTIF
+SNT-009,Muhammad Kahfi Rajab,12345683,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"100,000",AKTIF
+SNT-010,Muhammad Sulthan Al Rasyid,12345684,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"150,000",AKTIF
+SNT-011,Rayyan Adhyasta,12345685,,Ustadz Muhammad Asshighaf,Idad Tahfizh,"100,000",AKTIF
+SNT-012,Ahmad Zayn Fathir Masjkuri,12345686,,Ustadz Zakaria,Idad Tahfizh,"150,000",AKTIF
+SNT-013,Ananda Fakhri Sulaiman,,,Ustadz Zakaria,Idad Tahfizh,"100,000",AKTIF
+SNT-014,Anbiya Ridzwan Hafidz,,,Ustadz Zakaria,Idad Tahfizh,"150,000",AKTIF
+SNT-015,Khalid Abdullah Zikri Murti,,,Ustadz Zakaria,Idad Tahfizh,"100,000",AKTIF
+SNT-016,Muhammad Ghafi Syathir Aijaz,,,Ustadz Zakaria,Idad Tahfizh,"150,000",AKTIF
+SNT-017,Syafiq Al Fatih,,,Ustadz Zakaria,Idad Tahfizh,"100,000",AKTIF
+SNT-018,Zakir Abdul Hakim,,,Ustadz Zakaria,Idad Tahfizh,,AKTIF
+SNT-019,Ali Rashid,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-020,Faqih Khair Rahman,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-021,M. Darren Ronaldy Lubis,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-022,Mu'adz Al-Jaisyi Wibowo,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-023,Muhammad Hafizh Ariendra,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-024,Umar Shadiq Arkana,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-025,Uwais Hamilul Qur'an,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-026,Zubair Abdul Malik,,,Ustadz Fikri Taqiyyuddin A. M,Idad Tahfizh,,AKTIF
+SNT-027,Ammar Ihsan Pribadhi,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-028,Hamzah Lutfi Zulkarnain,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-029,Ibrahim Al - Hanif,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-030,Ibrahim Rayyan,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-031,Muhammad Afkar Al Fatih,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-032,Rasyif Aqmar Rafik,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-033,Zafran ramadhan idris,,,Ustadz Maulana Malik,Idad Tahfizh,,AKTIF
+SNT-034,Ayyub Al Anshari,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-035,Haidar Aji,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-036,Harun Ar Rasyid,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-037,Ibrahim Elfaruq Noor,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-038,Muhammad Rasheed Masjkuri,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-039,Shafiq Dihya Khalbi,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-040,Syaqir Al Fatih,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-041,Zhafran Irtaza Sina,,,Ustadz Catur Pranowo,Idad Tahfizh,,AKTIF
+SNT-042,Akhtar Zaditya Iswandi,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-043,Arsyanendra Putra Wibowo,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-044,Athariz Raditya Rahman,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-045,Humam Fauzi Thalib,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-046,Muhammad Arkhan F.,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-047,Muhammad Zafran Hamizan,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-048,Rakha Faraz Albarra,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-049,Rasyid Salman Altaf,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-050,Uwais Umar Ubaidah,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-051,Zinan Alrafaeyza Wibowo,,,Ustadz Tamim,Idad Tahfizh,,AKTIF
+SNT-052,Muhammad Haidar,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+SNT-053,Gaffari Alfatih,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,,,,,,,
+,Alejandra Qailula Elshanum,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Alifa Jihan Shabira,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Almeera Azzahra Alfathunisa,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Diandra Salsabila Lubis,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Khadijah Latifa Khansa Nugroho,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Raisha Khanzanaura Rinaldi,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Syaima Shafiyyah Taufik,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Viona Azzahra,,,Ustadzah Ulfa Nur Rizki,Idad Tahfizh,,AKTIF
+,Aliya Zahra Asyifa,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Amirillia,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Embun Latifah Santoso,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Rumaisha Almadani,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Salma Luthfiyyah Hasan,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Sarah Tsurayya Hasan,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Shofiyah Zaina Maulida,,,Ustadzah Savira,Idad Tahfizh,,AKTIF
+,Andini Nazma Sulaiman,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Azmya Nasira Putri,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Faiha Mufida Hakim,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Khanza Tifella,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Latieva Irdinia Zulhijah,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Maryam,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Salma Keshwari,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Sayyida Nafisah Mecca,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Shafiyyah Tsurayya,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Siti Zaahidah Riza Ashamia,,,Ustadzah Suhalia,Idad Tahfizh,,AKTIF
+,Adreena Sabia Fardian,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Aminah Fakhira Fauzia,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Arisya Nadya Kamila,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Assayfa Aprilia Andriana putri,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Maryam Irdinia Izzatunnisa,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Rajwa Ghadiza Prayoga,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Sabine Marzia Iswari,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Sumayyah Shahia Rahman,,,Ustadzah naafi',Idad Tahfizh,,AKTIF
+,Almahyra Fathimah Respati,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Ayesha Zahira Nasution,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Hafshah Zian Fadia Ahmad,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Hawa humaira hafshah,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Hawa Shakila,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Hazna Thara Basira Ahmad,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,Khansa Shalihah Jannita,,,Ustadz Abdul Malik,Idad Tahfizh,,AKTIF
+,,,,,,,
+,Achmad Alfatih Taufik,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Ambo Dalle,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Anas Malik Hakim,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Bima Prasetya,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Muhammad Arkan Abdillah,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Muhammad Faathir Tindar,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Muhammad Fatir,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Muhammad Hisyam Farrand Harahap,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Muhammad Malik Ibrahim ,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Naufal Habib,,,Ustadz Taufik Hasan Amri,Tahfzih Malam,,AKTIF
+,Arkana Rashid Adhiyatama,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Banu Atharzia Permana,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Ghazy Ghaisan Rabbani,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,M. Dastan Ronaldy Lubis,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Milan Ghifary Riddo,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Muhammad Faiz Fadillah,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Muhammad Khaliz Alfatih Erran,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Muhammad Syauqy Fahrezy,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Saif,,,Ustadz Ridwan Tamim,Tahfzih Malam,,AKTIF
+,Afdhal Fansuri Harahap,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Ahmad Djamahsari,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Dwi Susilo,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Dzumar Alkhalif Zikri Murti,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Haikal Altair Rizki,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Muhammad Iqbal,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Raqilla Wijdan Rafie,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Rofiandry,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Wan Arfan Putra S,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,Yudistira Darmawan,,,Ustadz Fikri Taqiyyuddin A. M,Tahfzih Malam,,AKTIF
+,,,,,,,
+,Ade Kaprina,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Asnah Sari,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Diah Imtihanah,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Ika Kartika Sari,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Ina Amalia,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Uti Kurniati,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Vianti Maya,,,Ustadzah Dian,Tahfzih Pagi,,AKTIF
+,Dwi Intan Saputri,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Faradina Afida,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Fitria Mahanani,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Lidia Wati Eva,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Liliep Trisepta Kiswandari,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Lora Febrianti,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Ruli Fatmawati,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,Shamirah Nabil Bawazier,,,Ustadzah Naafi',Tahfzih Pagi,,AKTIF
+,,,,,,,
+,Abiyyu Feliciano Wibowo,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Khaizan Tsaqib Azzilali,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Muhammad Rajuna Zhafran Alfarizqy,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Raffaza Arsyanendra Nirwana,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Muadz Abdullah,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Muhammad Alif Zafran,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Muhammad Hadzami Bukhori,,,Ustadz Zakaria,Tahfzih Reguler,,AKTIF
+,Athar Thaqif Prabu Ismiardi,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Hilmi Handaru Mufid,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Mohammad Tamrin,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Muazzam Ali Hasan,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Muhammad Akhtar Hibatullah,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Rafa Maulana,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Rafi Haidar Aziz,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Yahya Abdur Rahman,,,Ustadz Muhammad Asshighaf,Tahfzih Reguler,,AKTIF
+,Abid Qeis Abqari,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Aqis Rizki Nurfayyadh,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Fathan Zafar Ramadhan,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Fayyadh Azzamy,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Rayyan Athaya Kasadira,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Syafiq Fadhil Wicaksono,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Umar Djasmy Al-Faruq,,,Ustadz Taufik Hasan Amri,Tahfzih Reguler,,AKTIF
+,Fitra Pascaramadhan Tiraz,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,Ibnu Aqil Az-Zulfa,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,Kareem Abdul Jabbar,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,M. Abidzar Rahma,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,Muhammad Fahmi Rizki Hadi,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,Navrizal Bermanshah,,,Ustadz Abdul Malik,Tahfzih Reguler,,AKTIF
+,,,,,,,
+,Indah Wulandari,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Khalila Zaizafun Anjani,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Khalisha Amirella,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Meilina Kusnaedi,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Nalam Mandanu,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Niswah Zakiyyah,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Novita Yeni,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Raisha Hanum,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Redawati Rn,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Shofiyyah Davina,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Sulistiowatie,,,Ustadzah Dian,Tahfzih Reguler,,AKTIF
+,Aisyah,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Izza nafisah,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Keiianna Shazia Shaheen,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Lahisra Azmya Muttaqina,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Maura Rizky Larasati,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Nafisha Aisyah Kasadira,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Rahmania Deby Saraswati,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Shaqueena Azalia Zikri,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Syakira Amanna Noor,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Zahirah Aisha Fajr,,,Ustadzah Savira,Tahfzih Reguler,,AKTIF
+,Dealova Alta Nameera,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Dzakira Hafshah Rania Piliang,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Faezya Zehra Nazneen,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Farizah Izzati Ghoziyah,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Najla Adzkiya Al Anshariyyah,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Nasya Naya Aydina,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Nayyara Zeeya,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Rumaysha Djasmy Qarira,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Safira Aulia Zahra,,,Ustadzah Suhaila,Tahfzih Reguler,,AKTIF
+,Aisyah Humaira Bahsuan,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Annida Haywa Ahmadi,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Aqila Qonnita,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Arsyila Qinara Rachman,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Kinanah Faqihah ,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Nabila Hasya Afina Tafdhila,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Salsabila Khaira Wilda ,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF
+,Shafira Denayra,,,Ustadzah Ulfa Nur Rizki,Tahfzih Reguler,,AKTIF

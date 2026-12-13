@@ -1,0 +1,496 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email is string;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          exists(/databases/$(database)/documents/login_directory/admin) &&
+          get(/databases/$(database)/documents/login_directory/admin).data.active == true &&
+          get(/databases/$(database)/documents/login_directory/admin).data.authEmail == request.auth.token.email
+        ) ||
+        (
+          request.auth.token.email_verified == true &&
+          request.auth.token.email == 'stafsdm.alandalus@gmail.com'
+        )
+      );
+    }
+
+    function hasStaffMember() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/staff_members/$(request.auth.uid));
+    }
+
+    function staffAssignmentId() {
+      return get(/databases/$(database)/documents/staff_members/$(request.auth.uid)).data.assignmentId;
+    }
+
+    function staffAssignmentDoc() {
+      return get(/databases/$(database)/documents/staff_assignments/$(staffAssignmentId()));
+    }
+
+    function isGuru() {
+      return hasStaffMember() &&
+        exists(/databases/$(database)/documents/staff_assignments/$(staffAssignmentId())) &&
+        staffAssignmentDoc().data.status == 'AKTIF' &&
+        staffAssignmentDoc().data.role == 'guru' &&
+        staffAssignmentDoc().data.authEmail == request.auth.token.email;
+    }
+
+    function guruHalaqohs() {
+      return staffAssignmentDoc().data.halaqohs;
+    }
+
+    function isGuruOfSantri(santriId) {
+      return isGuru() &&
+        exists(/databases/$(database)/documents/santri/$(santriId)) &&
+        (get(/databases/$(database)/documents/santri/$(santriId)).data.halaqoh in guruHalaqohs());
+    }
+
+    function isParentOfSantri(santriId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/santri/$(santriId)) &&
+        get(/databases/$(database)/documents/santri/$(santriId)).data.authEmail == request.auth.token.email;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidLoginDirectory(data) {
+      return data.keys().hasAll([
+          'key', 'accountId', 'role', 'displayName', 'authEmail',
+          'authEpoch', 'mustChangePassword', 'active', 'uid', 'passwordHint', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'key', 'accountId', 'role', 'displayName', 'authEmail',
+          'authEpoch', 'mustChangePassword', 'active', 'uid', 'passwordHint', 'updatedAt'
+        ]) &&
+        isValidId(data.key) &&
+        isValidId(data.accountId) &&
+        data.role in ['admin', 'guru', 'wali'] &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.authEmail is string && data.authEmail.size() >= 3 && data.authEmail.size() <= 160 &&
+        data.authEpoch is number && data.authEpoch >= 1 &&
+        data.mustChangePassword is bool &&
+        data.active is bool &&
+        data.uid is string && data.uid.size() <= 128 &&
+        data.passwordHint is string && data.passwordHint.size() <= 64 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStaffAssignment(data) {
+      return data.keys().hasAll([
+          'id', 'username', 'authEmail', 'authEpoch', 'mustChangePassword',
+          'name', 'role', 'halaqohs', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'username', 'authEmail', 'authEpoch', 'mustChangePassword',
+          'name', 'role', 'halaqohs', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.username is string && data.username.size() >= 1 && data.username.size() <= 100 &&
+        data.authEmail is string && data.authEmail.size() >= 3 && data.authEmail.size() <= 160 &&
+        data.authEpoch is number && data.authEpoch >= 1 &&
+        data.mustChangePassword is bool &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role == 'guru' &&
+        data.halaqohs is list && data.halaqohs.size() >= 1 && data.halaqohs.size() <= 20 &&
+        data.halaqohs[0] is string && data.halaqohs[0].size() >= 1 && data.halaqohs[0].size() <= 100 &&
+        data.status in ['AKTIF', 'NONAKTIF'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStaffMember(data) {
+      return data.keys().hasAll(['uid', 'assignmentId', 'authEmail', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'assignmentId', 'authEmail', 'createdAt']) &&
+        isValidId(data.uid) &&
+        isValidId(data.assignmentId) &&
+        data.authEmail is string && data.authEmail.size() >= 3 && data.authEmail.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSantri(data) {
+      return data.keys().hasAll([
+          'id', 'nama', 'noWa', 'halaqoh', 'kelas', 'nominalInfaq',
+          'statusAktif', 'authEmail', 'authEpoch', 'mustChangePassword',
+          'totalInfaqTercatat', 'totalSetoranTercatat', 'lastSetoranSummary',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'nama', 'noWa', 'halaqoh', 'kelas', 'nominalInfaq',
+          'statusAktif', 'authEmail', 'authEpoch', 'mustChangePassword',
+          'totalInfaqTercatat', 'totalSetoranTercatat', 'lastSetoranSummary',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) && data.id.size() <= 64 &&
+        data.nama is string && data.nama.size() >= 1 && data.nama.size() <= 120 &&
+        data.noWa is string && data.noWa.size() <= 32 &&
+        data.halaqoh is string && data.halaqoh.size() >= 1 && data.halaqoh.size() <= 100 &&
+        data.kelas is string && data.kelas.size() >= 1 && data.kelas.size() <= 60 &&
+        data.nominalInfaq is number && data.nominalInfaq >= 0 && data.nominalInfaq <= 100000000 &&
+        data.statusAktif in ['AKTIF', 'NONAKTIF'] &&
+        data.authEmail is string && data.authEmail.size() >= 3 && data.authEmail.size() <= 160 &&
+        data.authEpoch is number && data.authEpoch >= 1 &&
+        data.mustChangePassword is bool &&
+        data.totalInfaqTercatat is number && data.totalInfaqTercatat >= 0 &&
+        data.totalSetoranTercatat is number && data.totalSetoranTercatat >= 0 &&
+        data.lastSetoranSummary is string && data.lastSetoranSummary.size() <= 200 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInfaq(data, expectedSantriId) {
+      return data.keys().hasAll([
+          'id', 'santriId', 'santriNama', 'halaqoh', 'kelas',
+          'bulan', 'tanggalBayar', 'nominal', 'kategori', 'metode',
+          'status', 'sumber', 'buktiUrl', 'catatanAdmin',
+          'nomorKuitansi', 'keterangan',
+          'recordedByUid', 'recordedByName', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'santriId', 'santriNama', 'halaqoh', 'kelas',
+          'bulan', 'tanggalBayar', 'nominal', 'kategori', 'metode',
+          'status', 'sumber', 'buktiUrl', 'catatanAdmin',
+          'nomorKuitansi', 'keterangan',
+          'recordedByUid', 'recordedByName', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.santriId) && data.santriId == expectedSantriId &&
+        data.santriNama is string && data.santriNama.size() >= 1 && data.santriNama.size() <= 120 &&
+        data.halaqoh is string && data.halaqoh.size() >= 1 && data.halaqoh.size() <= 100 &&
+        data.kelas is string && data.kelas.size() >= 1 && data.kelas.size() <= 60 &&
+        data.bulan is string && data.bulan.size() == 7 && data.bulan.matches('^\\d{4}-\\d{2}$') &&
+        data.tanggalBayar is string && data.tanggalBayar.size() == 10 && data.tanggalBayar.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.nominal is number && data.nominal > 0 && data.nominal <= 100000000 &&
+        data.kategori in ['Infaq Bulanan', 'Infaq Sukarela', 'Pendaftaran', 'Lainnya'] &&
+        data.metode in ['Tunai', 'Transfer Bank', 'QRIS'] &&
+        data.status in ['LUNAS', 'SEBAGIAN', 'MENUNGGU_VERIFIKASI', 'DITOLAK'] &&
+        data.sumber in ['ADMIN', 'WALI'] &&
+        data.buktiUrl is string && data.buktiUrl.size() <= 160000 &&
+        data.catatanAdmin is string && data.catatanAdmin.size() <= 300 &&
+        data.nomorKuitansi is string && data.nomorKuitansi.size() >= 3 && data.nomorKuitansi.size() <= 40 &&
+        data.keterangan is string && data.keterangan.size() <= 300 &&
+        isValidId(data.recordedByUid) &&
+        data.recordedByName is string && data.recordedByName.size() >= 1 && data.recordedByName.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSetoran(data, expectedSantriId) {
+      return data.keys().hasAll([
+          'id', 'santriId', 'santriNama', 'halaqoh', 'kelas',
+          'tanggal', 'jenis', 'juz', 'surah', 'ayatMulai', 'ayatSelesai',
+          'jumlahBaris', 'predikat', 'catatanGuru',
+          'guruUid', 'guruNama', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'santriId', 'santriNama', 'halaqoh', 'kelas',
+          'tanggal', 'jenis', 'juz', 'surah', 'ayatMulai', 'ayatSelesai',
+          'jumlahBaris', 'predikat', 'catatanGuru',
+          'guruUid', 'guruNama', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.santriId) && data.santriId == expectedSantriId &&
+        data.santriNama is string && data.santriNama.size() >= 1 && data.santriNama.size() <= 120 &&
+        data.halaqoh is string && data.halaqoh.size() >= 1 && data.halaqoh.size() <= 100 &&
+        data.kelas is string && data.kelas.size() >= 1 && data.kelas.size() <= 60 &&
+        data.tanggal is string && data.tanggal.size() == 10 && data.tanggal.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.jenis in ['Ziyadah', 'Murajaah', 'Tasmi'] &&
+        data.juz is number && data.juz >= 1 && data.juz <= 30 &&
+        data.surah is string && data.surah.size() >= 1 && data.surah.size() <= 80 &&
+        data.ayatMulai is number && data.ayatMulai >= 1 && data.ayatMulai <= 286 &&
+        data.ayatSelesai is number && data.ayatSelesai >= data.ayatMulai && data.ayatSelesai <= 286 &&
+        data.jumlahBaris is number && data.jumlahBaris >= 0 && data.jumlahBaris <= 300 &&
+        data.predikat in ['Mumtaz', 'Jayyid Jiddan', 'Jayyid', 'Maqbul', 'Perlu Pengulangan'] &&
+        data.catatanGuru is string && data.catatanGuru.size() <= 500 &&
+        isValidId(data.guruUid) &&
+        data.guruNama is string && data.guruNama.size() >= 1 && data.guruNama.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSystemMeta(data) {
+      return data.keys().hasAll(['id', 'csvImported', 'totalSantriImported', 'updatedByUid', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'csvImported', 'totalSantriImported', 'updatedByUid', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.csvImported is bool &&
+        data.totalSantriImported is number && data.totalSantriImported >= 0 &&
+        isValidId(data.updatedByUid) &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /login_directory/{key} {
+      allow get: if isValidId(key);
+      allow list: if isAdmin();
+      allow create: if isValidId(key) &&
+        isValidLoginDirectory(incoming()) &&
+        incoming().key == key &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            key == 'admin' &&
+            !exists(/databases/$(database)/documents/login_directory/admin) &&
+            isSignedIn() &&
+            request.auth.token.email == 'admin.v1@rtaj.local' &&
+            incoming().role == 'admin' &&
+            incoming().authEmail == 'admin.v1@rtaj.local' &&
+            incoming().authEpoch == 1
+          )
+        );
+      allow update: if isValidId(key) &&
+        isValidLoginDirectory(incoming()) &&
+        incoming().key == existing().key &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isSignedIn() &&
+            existing().authEmail == request.auth.token.email &&
+            incoming().role == existing().role &&
+            incoming().accountId == existing().accountId &&
+            incoming().authEmail == existing().authEmail &&
+            incoming().authEpoch == existing().authEpoch &&
+            incoming().active == existing().active &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['mustChangePassword', 'uid', 'passwordHint', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(key) && isAdmin();
+    }
+
+    match /staff_assignments/{staffId} {
+      allow get: if isValidId(staffId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().authEmail == request.auth.token.email)
+      );
+      allow list: if isAdmin() ||
+        (isSignedIn() && resource.data.authEmail == request.auth.token.email);
+      allow create: if isValidId(staffId) &&
+        isAdmin() &&
+        isValidStaffAssignment(incoming()) &&
+        incoming().id == staffId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(staffId) &&
+        isSignedIn() &&
+        isValidStaffAssignment(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().authEmail == request.auth.token.email &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['mustChangePassword', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(staffId) && isAdmin();
+    }
+
+    match /staff_members/{memberId} {
+      allow get: if isValidId(memberId) && (isAdmin() || isOwner(memberId));
+      allow list: if isAdmin();
+      allow create: if isValidId(memberId) &&
+        isSignedIn() &&
+        isValidStaffMember(incoming()) &&
+        incoming().uid == memberId &&
+        incoming().createdAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(memberId) &&
+            incoming().authEmail == request.auth.token.email &&
+            exists(/databases/$(database)/documents/staff_assignments/$(incoming().assignmentId)) &&
+            get(/databases/$(database)/documents/staff_assignments/$(incoming().assignmentId)).data.authEmail == request.auth.token.email &&
+            get(/databases/$(database)/documents/staff_assignments/$(incoming().assignmentId)).data.status == 'AKTIF'
+          )
+        );
+      allow update: if isValidId(memberId) &&
+        isAdmin() &&
+        isValidStaffMember(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['assignmentId', 'authEmail']);
+      allow delete: if isValidId(memberId) && isAdmin();
+    }
+
+    match /santri/{santriId} {
+      allow get: if isValidId(santriId) && (
+        isAdmin() ||
+        (isGuru() && existing().halaqoh in guruHalaqohs()) ||
+        (isSignedIn() && existing().authEmail == request.auth.token.email)
+      );
+      allow list: if isAdmin() ||
+        (isGuru() && (resource.data.halaqoh in guruHalaqohs())) ||
+        (isSignedIn() && (resource.data.authEmail == request.auth.token.email));
+      allow create: if isValidId(santriId) &&
+        isAdmin() &&
+        isValidSantri(incoming()) &&
+        incoming().id == santriId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(santriId) &&
+        isSignedIn() &&
+        isValidSantri(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'nama', 'noWa', 'halaqoh', 'kelas', 'nominalInfaq',
+              'statusAktif', 'authEmail', 'authEpoch', 'mustChangePassword',
+              'totalInfaqTercatat', 'totalSetoranTercatat', 'lastSetoranSummary', 'updatedAt'
+            ])
+          ) ||
+          (
+            isGuru() &&
+            (existing().halaqoh in guruHalaqohs()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'totalSetoranTercatat', 'lastSetoranSummary', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().authEmail == request.auth.token.email &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'mustChangePassword', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(santriId) && isAdmin();
+
+      // Subcollection: Infaq Transactions (Master Gate)
+      match /infaq/{txId} {
+        allow get: if isValidId(santriId) && isValidId(txId) && (
+          isAdmin() || isGuruOfSantri(santriId) || isParentOfSantri(santriId)
+        );
+        allow list: if isValidId(santriId) && (
+          isAdmin() || isGuruOfSantri(santriId) || isParentOfSantri(santriId)
+        );
+        allow create: if isValidId(santriId) && isValidId(txId) &&
+          isSignedIn() &&
+          isValidInfaq(incoming(), santriId) &&
+          incoming().id == txId &&
+          incoming().recordedByUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/santri/$(santriId)) &&
+          (
+            (isAdmin() && incoming().sumber == 'ADMIN') ||
+            (
+              isParentOfSantri(santriId) &&
+              incoming().sumber == 'WALI' &&
+              incoming().status == 'MENUNGGU_VERIFIKASI' &&
+              incoming().catatanAdmin == ''
+            )
+          );
+        allow update: if isValidId(santriId) && isValidId(txId) &&
+          isAdmin() &&
+          isValidInfaq(incoming(), santriId) &&
+          incoming().id == existing().id &&
+          incoming().santriId == existing().santriId &&
+          incoming().recordedByUid == existing().recordedByUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'santriNama', 'halaqoh', 'kelas', 'bulan', 'tanggalBayar',
+            'nominal', 'kategori', 'metode', 'status', 'catatanAdmin',
+            'nomorKuitansi', 'keterangan', 'updatedAt'
+          ]);
+        allow delete: if isValidId(santriId) && isValidId(txId) && isAdmin();
+      }
+
+      // Subcollection: Setoran Hafalan (Master Gate)
+      match /setoran/{setoranId} {
+        allow get: if isValidId(santriId) && isValidId(setoranId) && (
+          isAdmin() || isGuruOfSantri(santriId) || isParentOfSantri(santriId)
+        );
+        allow list: if isValidId(santriId) && (
+          isAdmin() || isGuruOfSantri(santriId) || isParentOfSantri(santriId)
+        );
+        allow create: if isValidId(santriId) && isValidId(setoranId) &&
+          isSignedIn() &&
+          isValidSetoran(incoming(), santriId) &&
+          incoming().id == setoranId &&
+          incoming().guruUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/santri/$(santriId)) &&
+          (isAdmin() || isGuruOfSantri(santriId));
+        allow update: if isValidId(santriId) && isValidId(setoranId) &&
+          isSignedIn() &&
+          isValidSetoran(incoming(), santriId) &&
+          incoming().id == existing().id &&
+          incoming().santriId == existing().santriId &&
+          incoming().guruUid == existing().guruUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'santriNama', 'halaqoh', 'kelas', 'tanggal', 'jenis',
+            'juz', 'surah', 'ayatMulai', 'ayatSelesai', 'jumlahBaris',
+            'predikat', 'catatanGuru', 'updatedAt'
+          ]) &&
+          (
+            isAdmin() ||
+            (isGuruOfSantri(santriId) && existing().guruUid == request.auth.uid)
+          );
+        allow delete: if isValidId(santriId) && isValidId(setoranId) && (
+          isAdmin() ||
+          (isGuruOfSantri(santriId) && existing().guruUid == request.auth.uid)
+        );
+      }
+    }
+
+    // CollectionGroup Read Support for Admin & Guru Reports
+    match /{path=**}/infaq/{txId} {
+      allow read: if isAdmin() ||
+        (isGuru() && (resource.data.halaqoh in guruHalaqohs()));
+    }
+
+    match /{path=**}/setoran/{setoranId} {
+      allow read: if isAdmin() ||
+        (isGuru() && (resource.data.halaqoh in guruHalaqohs()));
+    }
+
+    match /system_meta/{metaId} {
+      allow get: if isValidId(metaId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(metaId) &&
+        isAdmin() &&
+        isValidSystemMeta(incoming()) &&
+        incoming().id == metaId &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

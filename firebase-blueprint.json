@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "LoginDirectoryEntry": {
+      "title": "LoginDirectoryEntry",
+      "description": "Direktori akun login berbasis role dan nama/username untuk autentikasi password.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "guru", "wali"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "authEpoch": { "type": "number" },
+        "mustChangePassword": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "passwordHint": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "accountId", "role", "displayName", "authEmail", "authEpoch", "mustChangePassword", "active", "uid", "passwordHint", "updatedAt"]
+    },
+    "StaffAssignment": {
+      "title": "StaffAssignment",
+      "description": "Penugasan Guru Halaqoh beserta daftar halaqoh binaannya.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "authEpoch": { "type": "number" },
+        "mustChangePassword": { "type": "boolean" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["guru"] },
+        "halaqohs": { "type": "array", "description": "Daftar nama halaqoh binaan guru (maksimal 20)." },
+        "status": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "username", "authEmail", "authEpoch", "mustChangePassword", "name", "role", "halaqohs", "status", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Ikatan UID pengguna Guru Halaqoh ke dokumen StaffAssignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "assignmentId", "authEmail", "createdAt"]
+    },
+    "Santri": {
+      "title": "Santri",
+      "description": "Data induk santri Rumah Tahfidz Al Jazary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nama": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "noWa": { "type": "string", "maxLength": 32 },
+        "halaqoh": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "nominalInfaq": { "type": "number" },
+        "statusAktif": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "authEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "authEpoch": { "type": "number" },
+        "mustChangePassword": { "type": "boolean" },
+        "totalInfaqTercatat": { "type": "number" },
+        "totalSetoranTercatat": { "type": "number" },
+        "lastSetoranSummary": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nama", "noWa", "halaqoh", "kelas", "nominalInfaq", "statusAktif", "authEmail", "authEpoch", "mustChangePassword", "totalInfaqTercatat", "totalSetoranTercatat", "lastSetoranSummary", "createdAt", "updatedAt"]
+    },
+    "InfaqTransaction": {
+      "title": "InfaqTransaction",
+      "description": "Catatan pembayaran infaq santri (input langsung Admin atau laporan Wali dengan bukti transfer).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "santriId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "santriNama": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "halaqoh": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bulan": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^\\d{4}-\\d{2}$" },
+        "tanggalBayar": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "nominal": { "type": "number" },
+        "kategori": { "type": "string", "enum": ["Infaq Bulanan", "Infaq Sukarela", "Pendaftaran", "Lainnya"] },
+        "metode": { "type": "string", "enum": ["Tunai", "Transfer Bank", "QRIS"] },
+        "status": { "type": "string", "enum": ["LUNAS", "SEBAGIAN", "MENUNGGU_VERIFIKASI", "DITOLAK"] },
+        "sumber": { "type": "string", "enum": ["ADMIN", "WALI"] },
+        "buktiUrl": { "type": "string", "maxLength": 160000 },
+        "catatanAdmin": { "type": "string", "maxLength": 300 },
+        "nomorKuitansi": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "keterangan": { "type": "string", "maxLength": 300 },
+        "recordedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "santriId", "santriNama", "halaqoh", "kelas", "bulan", "tanggalBayar", "nominal", "kategori", "metode", "status", "sumber", "buktiUrl", "catatanAdmin", "nomorKuitansi", "keterangan", "recordedByUid", "recordedByName", "createdAt", "updatedAt"]
+    },
+    "SetoranRecord": {
+      "title": "SetoranRecord",
+      "description": "Catatan setoran hafalan Al-Qur'an santri.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "santriId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "santriNama": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "halaqoh": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kelas": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "tanggal": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "jenis": { "type": "string", "enum": ["Ziyadah", "Murajaah", "Tasmi"] },
+        "juz": { "type": "number" },
+        "surah": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ayatMulai": { "type": "number" },
+        "ayatSelesai": { "type": "number" },
+        "jumlahBaris": { "type": "number" },
+        "predikat": { "type": "string", "enum": ["Mumtaz", "Jayyid Jiddan", "Jayyid", "Maqbul", "Perlu Pengulangan"] },
+        "catatanGuru": { "type": "string", "maxLength": 500 },
+        "guruUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guruNama": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "santriId", "santriNama", "halaqoh", "kelas", "tanggal", "jenis", "juz", "surah", "ayatMulai", "ayatSelesai", "jumlahBaris", "predikat", "catatanGuru", "guruUid", "guruNama", "createdAt", "updatedAt"]
+    },
+    "SystemMeta": {
+      "title": "SystemMeta",
+      "description": "Metadata status impor data awal lembaga.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "csvImported": { "type": "boolean" },
+        "totalSantriImported": { "type": "number" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "csvImported", "totalSantriImported", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/login_directory/{key}": {
+      "schema": { "$ref": "#/entities/LoginDirectoryEntry" },
+      "description": "Direktori lookup akun per nama santri / guru / admin (hanya get by ID, tidak boleh list publik)."
+    },
+    "/staff_assignments/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffAssignment" },
+      "description": "Penugasan Guru Halaqoh dan halaqoh binaannya."
+    },
+    "/staff_members/{memberId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Ikatan UID Guru Halaqoh ke penugasan aktif."
+    },
+    "/santri/{santriId}": {
+      "schema": { "$ref": "#/entities/Santri" },
+      "description": "Dokumen induk santri Rumah Tahfidz Al Jazary."
+    },
+    "/santri/{santriId}/infaq/{txId}": {
+      "schema": { "$ref": "#/entities/InfaqTransaction" },
+      "description": "Transaksi pencatatan infaq per santri."
+    },
+    "/santri/{santriId}/setoran/{setoranId}": {
+      "schema": { "$ref": "#/entities/SetoranRecord" },
+      "description": "Catatan setoran hafalan Al-Qur'an per santri."
+    },
+    "/system_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SystemMeta" },
+      "description": "Status impor database CSV dan konfigurasi sistem."
+    }
+  }
+}
